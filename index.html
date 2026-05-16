@@ -1,0 +1,400 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mine IA 1.21</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #1e1e1f;
+            color: #ececec;
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+      .header {
+            padding: 12px 16px;
+            border-bottom: 1px solid #2f2f2f;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #1e1e1f;
+        }
+
+      .logo {
+            font-size: 18px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+      .logo span {
+            background: linear-gradient(135deg, #6cc349 0%, #4a8b2f 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+      .tabs {
+            display: flex;
+            gap: 4px;
+        }
+
+      .tab {
+            padding: 6px 12px;
+            background: transparent;
+            border: 1px solid #3a3a3c;
+            color: #9b9b9b;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+      .tab.active {
+            background: #2a2a2c;
+            color: #6cc349;
+            border-color: #3d3d3f;
+        }
+
+      .chat-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px 16px 100px;
+        }
+
+      .tab-content { display: none; }
+      .tab-content.active { display: block; }
+
+      .message {
+            margin-bottom: 24px;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+      .message-user {
+            background: #2f2f32;
+            padding: 12px 16px;
+            border-radius: 18px;
+            margin-left: auto;
+            max-width: 80%;
+            width: fit-content;
+        }
+
+      .message-ai {
+            display: flex;
+            gap: 12px;
+            align-items: start;
+        }
+
+      .ai-avatar {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #6cc349 0%, #4a8b2f 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+      .ai-content {
+            flex: 1;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+      .welcome {
+            text-align: center;
+            padding: 60px 20px;
+            color: #7a7a7a;
+        }
+
+      .welcome h2 {
+            font-size: 28px;
+            margin-bottom: 12px;
+            color: #ececec;
+            font-weight: 600;
+        }
+
+      .welcome p {
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+      .input-area {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 16px;
+            background: linear-gradient(180deg, transparent 0%, #1e1e1f 40%);
+            backdrop-filter: blur(10px);
+        }
+
+      .input-wrapper {
+            background: #2f2f32;
+            border: 1px solid #3f3f42;
+            border-radius: 24px;
+            padding: 4px 4px 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            max-width: 768px;
+            margin: 0 auto;
+        }
+
+      .input-wrapper:focus-within {
+            border-color: #6cc349;
+            box-shadow: 0 0 0 1px #6cc349;
+        }
+
+        input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: #ececec;
+            font-size: 15px;
+            padding: 12px 0;
+            outline: none;
+            font-family: 'Inter', sans-serif;
+        }
+
+        input::placeholder { color: #7a7a7a; }
+
+      .btn-send {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #6cc349;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+        }
+
+      .btn-send:active { transform: scale(0.9); }
+      .btn-send:disabled { background: #3a3a3c; opacity: 0.5; }
+
+      .btn-send svg { width: 18px; height: 18px; fill: #1e1e1f; }
+
+      .projetos-grid {
+            display: grid;
+            gap: 12px;
+            padding: 8px 0;
+        }
+
+      .projeto-card {
+            background: #2a2a2c;
+            border: 1px solid #3a3a3c;
+            border-radius: 12px;
+            padding: 16px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+      .projeto-card:active {
+            background: #323234;
+            border-color: #6cc349;
+        }
+
+      .projeto-titulo {
+            color: #6cc349;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+      .projeto-desc {
+            color: #9b9b9b;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+      .typing {
+            display: flex;
+            gap: 4px;
+            padding: 8px 0;
+        }
+
+      .dot {
+            width: 8px;
+            height: 8px;
+            background: #6cc349;
+            border-radius: 50%;
+            animation: bounce 1.4s infinite;
+        }
+
+      .dot:nth-child(2) { animation-delay: 0.2s; }
+      .dot:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes bounce {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-8px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">⛏️ <span>Mine IA 1.21</span></div>
+        <div class="tabs">
+            <button class="tab active" onclick="trocarAba('chat', this)">Chat</button>
+            <button class="tab" onclick="trocarAba('projetos', this)">Projetos</button>
+        </div>
+    </div>
+
+    <div class="chat-container" id="chatContainer">
+        <!-- ABA CHAT -->
+        <div id="chat" class="tab-content active">
+            <div class="welcome" id="welcome">
+                <h2>Como posso ajudar?</h2>
+                <p>Pergunte sobre qualquer crafting, item ou bloco<br>do Minecraft 1.21</p>
+            </div>
+            <div id="messages"></div>
+        </div>
+
+        <!-- ABA PROJETOS -->
+        <div id="projetos" class="tab-content">
+            <div class="projetos-grid">
+                <div class="projeto-card" onclick="abrirProjeto('https://cook-ia.vercel.app/')">
+                    <div class="projeto-titulo">🍳 Cook IA</div>
+                    <div class="projeto-desc">Gera receitas inteligentes com os ingredientes que você tem em casa</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="input-area" id="inputArea">
+        <div class="input-wrapper">
+            <input type="text" id="pergunta" placeholder="Pergunte sobre crafting..." />
+            <button class="btn-send" onclick="enviar()" id="btn">
+                <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // COLA TUA API KEY DA GROQ AQUI
+        const API_KEY = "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";
+        let chatHistory = [];
+
+        function trocarAba(aba, el) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            el.classList.add('active');
+            document.getElementById(aba).classList.add('active');
+            
+            // Esconde input na aba projetos
+            document.getElementById('inputArea').style.display = aba === 'chat'? 'block' : 'none';
+        }
+
+        function abrirProjeto(url) {
+            window.open(url, '_blank');
+        }
+
+        function adicionarMensagem(texto, isUser) {
+            const messagesDiv = document.getElementById('messages');
+            const welcomeDiv = document.getElementById('welcome');
+            if (welcomeDiv) welcomeDiv.style.display = 'none';
+
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'message';
+            
+            if (isUser) {
+                msgDiv.innerHTML = `<div class="message-user">${texto}</div>`;
+            } else {
+                msgDiv.innerHTML = `
+                    <div class="message-ai">
+                        <div class="ai-avatar">⛏️</div>
+                        <div class="ai-content">${texto}</div>
+                    </div>
+                `;
+            }
+            
+            messagesDiv.appendChild(msgDiv);
+            document.getElementById('chatContainer').scrollTop = document.getElementById('chatContainer').scrollHeight;
+        }
+
+        async function enviar() {
+            const pergunta = document.getElementById('pergunta').value;
+            const btn = document.getElementById('btn');
+            
+            if (!pergunta.trim()) return;
+
+            adicionarMensagem(pergunta, true);
+            document.getElementById('pergunta').value = "";
+            btn.disabled = true;
+
+            // Mostra typing
+            const messagesDiv = document.getElementById('messages');
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'message';
+            typingDiv.id = 'typing';
+            typingDiv.innerHTML = `
+                <div class="message-ai">
+                    <div class="ai-avatar">⛏️</div>
+                    <div class="ai-content"><div class="typing"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div></div>
+                </div>
+            `;
+            messagesDiv.appendChild(typingDiv);
+            document.getElementById('chatContainer').scrollTop = document.getElementById('chatContainer').scrollHeight;
+
+            try {
+                const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+                    method: "POST",
+                    headers: {
+                        "Authorization": "Bearer " + API_KEY,
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        model: "llama-3.1-8b-instant",
+                        messages: [
+                            {
+                                role: "system",
+                                content: "Você é especialista em Minecraft 1.21. Responda direto: lista de materiais + passo a passo numerado. Seja conciso. Use emojis 🧱⚒️ para ficar visual."
+                            },
+                            {role: "user", content: pergunta}
+                        ],
+                        max_tokens: 500,
+                        temperature: 0.3
+                    })
+                });
+
+                const data = await response.json();
+                const texto = data.choices[0].message.content;
+                
+                document.getElementById('typing').remove();
+                adicionarMensagem(texto, false);
+
+            } catch (error) {
+                document.getElementById('typing').remove();
+                adicionarMensagem("❌ Erro de conexão. Verifica se a API Key está correta.", false);
+            }
+
+            btn.disabled = false;
+        }
+
+        document.getElementById('pergunta').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') enviar();
+        });
+    </script>
+</body>
+</html>
